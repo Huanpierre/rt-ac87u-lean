@@ -1,4 +1,4 @@
-# RT-AC87U lean
+# ASUS RT-AC87U lean Firmware 2026
 
 An unofficial, security-updated and slimmed-down firmware for the **ASUS RT-AC87U**, built as a
 fork of [Asuswrt-Merlin](https://github.com/RMerl/asuswrt-merlin.ng) **384.13_10**, the last
@@ -13,9 +13,9 @@ Asuswrt-Merlin release for this router (June 2020).
 > "Going back"). You use this at your own risk; see sections 11 and 12 of the GPL in
 > [LICENSE](LICENSE). It is published as-is, without support or a promise of further updates.
 
-<!-- Screenshot: add an image to docs/ and uncomment the next line.
-![The lean web interface](docs/screenshot.png)
--->
+<p align="center">
+  <img src="docs/screenshot.png" width="720" alt="lean6's web interface: the Network Map page">
+</p>
 
 **Current release: `384.13_10-lean6` (December 2026).** Download it from the
 [Releases](../../releases) page.

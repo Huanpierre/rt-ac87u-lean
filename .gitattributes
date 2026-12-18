@@ -3,3 +3,4 @@
 *.trx binary
 *.xz binary
 *.bundle binary
+*.png binary
