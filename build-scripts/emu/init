@@ -1,0 +1,8 @@
+#!/bin/sh
+# Emulator-only pre-init (not part of the router firmware).
+# Mounts the disk that backs the NVRAM shim, then hands PID 1 to the firmware's own init (rc).
+mount -t ext4 -o noatime /dev/vdb /nvram_emu || echo "emu: no NVRAM disk, starting with empty NVRAM"
+# eth2 carries the switch's tagged VLANs (51-emu-net.sh); on the router that device (eth0) is
+# always up because it carries the WAN too
+ifconfig eth2 up 2>/dev/null
+exec /sbin/preinit "$@"

@@ -1,0 +1,37 @@
+# NVRAM for the emulated RT-AC87U: an already-configured router (no setup wizard), set up
+# as a typical home router: router mode, WAN by DHCP, LAN 192.168.0.1, Diversion prerequisites on.
+# Board values the CFE bootloader would normally supply:
+et0macaddr=52:54:00:87:00:01
+et1macaddr=52:54:00:87:00:02
+0:macaddr=52:54:00:87:00:03
+1:macaddr=52:54:00:87:00:04
+boardtype=0x072F
+boardnum=00
+boardrev=0x1101
+# Treat as configured, keep these values on first boot:
+restore_defaults=0
+nvramver=1
+os_name=linux
+x_Setting=1
+w_Setting=1
+sw_mode=1
+wans_dualwan=wan none
+wan_proto=dhcp
+wan0_proto=dhcp
+lan_ipaddr=192.168.0.1
+lan_ipaddr_rt=192.168.0.1
+lan_netmask=255.255.255.0
+dhcp_start=192.168.0.2
+dhcp_end=192.168.0.254
+lan_dns_fwd_local=0
+# Management: web UI and SSH from LAN only, SSH by key
+http_username=admin
+misc_http_x=0
+sshd_enable=2
+sshd_pass=0
+# Diversion / amtm prerequisites
+jffs2_on=1
+jffs2_scripts=1
+# No radios in the emulator
+wl0_radio=0
+wl1_radio=0

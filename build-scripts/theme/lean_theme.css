@@ -1,0 +1,570 @@
+/* RT-AC87U lean: modern dark theme.
+   Loaded last on every page, so it only restyles: no page logic depends on it.
+   Dark slate page, header and menu, slightly lighter content cards, flat buttons, rounded dark
+   inputs, system font. ASUS drew its icons, graphs and inline highlights for dark panels, so
+   those keep their own colours. */
+
+:root {
+	color-scheme: dark;                  /* native scrollbars, drop-downs and checkboxes in dark */
+	--lt-bg: #0e1420;
+	--lt-card: #172131;
+	--lt-label: #1c2839;
+	--lt-head: #213048;
+	--lt-line: #2c3a50;
+	--lt-input: #0f1725;
+	--lt-input-line: #3d4e66;
+	--lt-text: #e6edf5;
+	--lt-muted: #9aabbf;
+	--lt-accent: #2b6cde;                /* buttons, selected tabs (white text on it) */
+	--lt-accent-dark: #2361c9;
+	--lt-link: #7cb0ff;                  /* links and highlighted text on the dark panels */
+	--lt-accent-soft: rgba(80, 140, 255, 0.16);
+	--lt-warn: #f6bd4f;
+	--lt-tab: #1c2839;
+	--lt-tab-hover: #263550;
+	--lt-hilite: rgba(246, 189, 79, 0.14);
+	--lt-graph: #0b111c;
+	--lt-grid: #2a374b;
+	--lt-nav: #0a0f19;
+	--lt-nav-item: #131c2a;
+	--lt-nav-hover: #1c2a3e;
+	--lt-nav-text: #dbe4ee;
+	--lt-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+	--lt-shadow-big: 0 12px 32px rgba(0, 0, 0, 0.55);
+	--lt-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+	--lt-mono: Consolas, "Cascadia Mono", "Lucida Console", Menlo, monospace;
+}
+
+/* ---------- page, fonts, links ---------- */
+body {
+	background: var(--lt-bg) !important;
+	color: var(--lt-text);
+}
+body, table, td, th, div, span, a, p, li, dt, dd, label, input, select, button {
+	font-family: var(--lt-font) !important;
+}
+textarea, pre, code, .textarea_log_table, .textarea_ssh_table {
+	font-family: var(--lt-mono) !important;
+}
+/* flat look: no embossed text */
+.content *, .statusbody *, .wrapper * { text-shadow: none !important; }
+a:link, a:visited, a:active { color: var(--lt-link); }
+a:hover { color: #a9cbff; }
+
+/* ---------- header ---------- */
+.banner1 {
+	background: var(--lt-nav) !important;
+	border-radius: 12px 12px 0 0;
+	border-bottom: 1px solid var(--lt-line);
+}
+.banner1, .banner1 span, .modelName_top { color: #fff !important; }
+.modelName_top { text-shadow: none; }
+.navigation li dt, .navigation li dt:hover {
+	/* language menu: flat like the other header buttons (the old image had the arrow) */
+	background: rgba(255, 255, 255, 0.06) !important;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 8px;
+	color: #fff !important;
+}
+.navigation li dt:hover { background: rgba(255, 255, 255, 0.14) !important; }
+.minup_bg {
+	/* status line continues the header; the rest is page background */
+	background: linear-gradient(var(--lt-nav) 0, var(--lt-nav) 36px, var(--lt-bg) 36px) !important;
+}
+.titledown, .titledown span, .titledown a:link, .titledown a:visited { color: var(--lt-nav-text) !important; }
+.titlebtn {
+	background: rgba(255, 255, 255, 0.06) !important;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 8px;
+	color: #fff;
+}
+.titlebtn:hover { background: rgba(255, 255, 255, 0.14) !important; }
+.titlebtn span { font-weight: 600; }
+
+/* ---------- page frame ---------- */
+.content, .mindown_bg { background: transparent !important; }
+.bottom-image { background: transparent !important; }
+.copyright { color: var(--lt-muted); }
+#bottom_help_title { color: var(--lt-link); }
+#bottom_help_link, #bottom_help_FAQ { color: var(--lt-text); }
+.input_FAQ_table {
+	background: var(--lt-input) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	color: var(--lt-text) !important;
+}
+
+/* ---------- side menu ---------- */
+.menu, .menu_blocked {
+	background: var(--lt-nav-item) !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--lt-nav) !important;
+	text-shadow: none !important;
+	color: var(--lt-nav-text);
+}
+.menu:hover { background: var(--lt-nav-hover) !important; }
+.menu.menuClicked, .menuClicked, .menu_clicked {
+	background: var(--lt-accent) !important;
+	border-color: var(--lt-accent) !important;
+}
+.menu a:link, .menu a:visited, .menu_Desc { color: var(--lt-nav-text) !important; font-weight: 600; }
+.menuClicked .menu_Desc { color: #fff !important; }
+.menu_Split {
+	background: var(--lt-nav) !important;
+	border: 0 !important;
+	border-radius: 10px 10px 0 0 !important;
+	text-shadow: none !important;
+	color: #8b9db3 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: 11px;
+}
+.menu_Split td, .menu_Split div { color: #8b9db3 !important; }
+.menu_QIS_title, .m_qis_r, .m_qis_r_blocked {
+	background: var(--lt-nav) !important;
+	border: 0 !important;
+	border-radius: 10px !important;
+	text-shadow: none !important;
+	color: var(--lt-nav-text) !important;
+}
+.menu_QIS_title:hover, .m_qis_r:hover { background: var(--lt-nav-hover) !important; }
+
+/* ---------- sub tabs above a page ---------- */
+.tab, .tab_NW, .tab_NW span, .tab_item {
+	background: var(--lt-tab) !important;
+	color: var(--lt-muted) !important;
+	border-radius: 8px 8px 0 0 !important;
+}
+.tab:hover, .tab_NW:hover, .tab_NW:hover span, .tab_item:hover { background: var(--lt-tab-hover) !important; color: var(--lt-text) !important; }
+.tabClicked, .tabclick_NW, .tabclick_NW span, .tab_item_click {
+	background: var(--lt-card) !important;
+	color: var(--lt-link) !important;
+	font-weight: 600;
+	border-radius: 8px 8px 0 0 !important;
+}
+.tab_font_color { color: var(--lt-muted) !important; }
+
+/* ---------- page panel ---------- */
+.FormTitle {
+	border: 0 !important;
+	color: var(--lt-text) !important;
+	/* one card for the whole panel, however many rows the page splits it into */
+	background: var(--lt-card) !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	border-radius: 0 12px 12px 12px;
+	box-shadow: var(--lt-shadow);
+}
+.FormTitle > tbody > tr > td, td[bgcolor="#4D595D"], td[bgcolor="#4d595d"],
+.content_bg, .list_bg, .block_bg, .control_bg, .tab_info_bg, .pop_div_bg, .tm_title_bg, .analysis_bg {
+	background: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+}
+.FormTitle > tbody > tr:first-child > td:last-child { border-top-right-radius: 12px; }
+.FormTitle > tbody > tr:last-child > td:first-child { border-bottom-left-radius: 12px; }
+.FormTitle > tbody > tr:last-child > td:last-child { border-bottom-right-radius: 12px; }
+.formfonttitle, .formfonttitle_nwm, .formfont {
+	color: var(--lt-text) !important;
+	text-shadow: none !important;
+	font-weight: 600 !important;
+}
+.formfontdesc, .formfontcontent { color: var(--lt-muted) !important; }
+.splitLine, .line_horizontal { background: var(--lt-line) !important; height: 1px !important; }
+.apply_gen { background: transparent !important; }
+
+/* ---------- settings tables ---------- */
+.FormTable, .FormTable_table, .FormTable_NWM, .list_table {
+	border: 1px solid var(--lt-line) !important;
+	border-collapse: collapse;
+	background: var(--lt-card) !important;
+}
+.FormTable th, .FormTable_table th, .FormTable_NWM th,
+.FormTable td, .FormTable_table td, .FormTable_NWM td, .list_table td {
+	border: 1px solid var(--lt-line) !important;
+}
+.FormTable th {
+	background: var(--lt-label) !important;
+	color: var(--lt-text) !important;
+}
+.FormTable td, .FormTable_table td, .FormTable_NWM td, .list_table, .list_table td {
+	background: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+}
+/* labels that open a help popup: plain label colour, dotted underline instead of link blue */
+.FormTable th a.hintstyle, .FormTable th a.hintstyle:link, .FormTable th a.hintstyle:visited {
+	color: var(--lt-text) !important;
+	border-bottom: 1px dotted var(--lt-muted);
+}
+.FormTable th a.hintstyle:hover { color: var(--lt-link) !important; border-bottom-color: var(--lt-link); }
+.FormTable thead td, .FormTable_table thead td, .FormTable_NWM thead td,
+.FormTable_table th, .FormTable_NWM th {
+	background: var(--lt-head) !important;
+	color: var(--lt-text) !important;
+	font-weight: 600 !important;
+}
+.FormTable thead th, .FormTable_table thead th, .FormTable_NWM thead th { color: var(--lt-text) !important; }
+.FormTable td span, .FormTable_table td span { background: transparent !important; color: var(--lt-warn); }
+.FormTable_NWM td span { color: var(--lt-link); }
+.list_table td.list_32_table, .list_table td.list_15_table, .list_table td.list_12_table,
+.list_table td.list_6_table, .list_table td.list_3_table, .table_text { color: var(--lt-text) !important; }
+.list_table .whenClick { background: var(--lt-hilite) !important; }
+
+/* ---------- inputs ---------- */
+.input_32_table, .input_30_table, .input_25_table, .input_22_table, .input_20_table,
+.input_18_table, .input_15_table, .input_12_table, .input_6_table, .input_3_table,
+.input_macaddr_table, .input_option, .input_option_left, .input_option_lang,
+.devicepin, .inputinfo, .IPaddr, .IPaddr input, textarea, .textarea_bg {
+	background: var(--lt-input) !important;
+	color: var(--lt-text) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	border-radius: 6px;
+}
+.IPaddr input { border: 0 !important; }
+.input_option optgroup, .input_option option { background: var(--lt-label) !important; color: var(--lt-text) !important; }
+input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+	outline: 2px solid var(--lt-accent-soft);
+	border-color: var(--lt-link) !important;
+}
+input:disabled, select:disabled, textarea:disabled { opacity: 0.55; }
+
+/* ---------- buttons ---------- */
+.button_gen, .button_gen_touch, .titlebtn.button_gen {
+	background: var(--lt-accent) !important;
+	color: #fff !important;
+	text-shadow: none !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	font-weight: 600 !important;
+}
+.button_gen:hover, .button_gen_touch { background: var(--lt-accent-dark) !important; }
+.button_gen_dis, .button_gen_dis:hover {
+	background: var(--lt-tab) !important;
+	color: #7d8ea4 !important;
+	text-shadow: none !important;
+}
+
+/* ---------- inline colours ASUS wrote for its panels (white, yellow): same roles, theme shades
+   (inside the page panel and the pop-ups; buttons keep their white text) ---------- */
+:is(.FormTitle, #FormTitle, .content_bg, .clientlist_viewlist, .clientlist_content, .card_table, .confirm)
+	:is([style*="color:#FFCC00" i], [style*="color: #FFCC00" i], [style*="color:#FC0" i], [style*="color: #FC0" i],
+	    [style*="rgb(255, 204, 0)"]):not([class*="button"]) { color: var(--lt-warn) !important; }
+:is(.FormTitle, #FormTitle, .content_bg, .clientlist_viewlist, .clientlist_content, .card_table, .confirm)
+	:is([style*="color:#FFF" i], [style*="color: #FFF" i], [style*="color:white" i], [style*="color: white" i],
+	    [style*="rgb(255, 255, 255)"], [style*="color:#93A9B1" i], [style*="color:#C3D4D8" i]):not([class*="button"]):not(input) {
+	color: var(--lt-text) !important;
+}
+:is(.FormTitle, #FormTitle) font:is([color="#FFCC00" i], [color="#FC0" i]) { color: var(--lt-warn) !important; }
+:is(.FormTitle, #FormTitle) font:is([color="#FFFFFF" i], [color="white" i]) { color: var(--lt-text) !important; }
+/* the graph legends keep ASUS's bright colours, which match the graphs */
+
+/* ---------- panels some pages colour themselves ---------- */
+.app_table {
+	background: var(--lt-card) !important;
+	border-radius: 12px !important;
+}
+.app_name, .app_name a:link, .app_name a:visited { color: var(--lt-link) !important; }
+.app_desc { color: var(--lt-muted) !important; }
+.MethodDesc { color: var(--lt-muted) !important; }
+#app_table table tr:hover, #partition_div table tr:hover, .nohover:hover { background: var(--lt-label) !important; }
+.FormTitle [bgcolor="#4D595D" i], .FormTitle [bgcolor="#475A5F" i], .FormTitle [bgcolor="#444F53" i],
+.FormTitle [style*="background-color:#4D595D" i], .FormTitle [style*="background-color: #4D595D" i],
+.FormTitle [style*="background:#4D595D" i], .FormTitle [style*="background: #4D595D" i],
+.FormTitle [style*="background-color:#475A5F" i], .FormTitle [style*="background-color:#444F53" i],
+.FormTitle [style*="background-color:#2F3A3E" i], .FormTitle [style*="background-color:#2B373B" i] {
+	background: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+}
+
+.textarea_ssh_table, .textarea_log_table {
+	background: var(--lt-input) !important;
+	color: var(--lt-text) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	border-radius: 6px;
+}
+.FormTitle thead, .aidisk1_table, .traffictable_footer td, .sitemap .desp {
+	background: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+}
+.sitemap thead, .sitemap .head { background: var(--lt-head) !important; color: var(--lt-text) !important; }
+.line_vertical { background: var(--lt-line) !important; }
+.top-input { background: var(--lt-input) !important; color: var(--lt-text) !important; border: 1px solid var(--lt-input-line) !important; }
+.hiddenPanel { background: var(--lt-card) !important; color: var(--lt-text) !important; box-shadow: var(--lt-shadow-big); }
+/* site survey list (wireless bridge / repeater setup) */
+.QIS_survey { background: var(--lt-card) !important; color: var(--lt-text) !important; }
+.QIS_survey th { background: var(--lt-head) !important; border: 1px solid var(--lt-line) !important; }
+.QIS_survey td { color: var(--lt-text) !important; border: 1px solid var(--lt-line) !important; }
+/* Guest Network summary */
+.gninfo_head_table td { color: var(--lt-text) !important; }
+.gninfo_th_table th { color: var(--lt-muted) !important; }
+.gninfo_table tbody:hover { background: var(--lt-label) !important; }
+/* Parental Controls list header */
+.PC_table thead td { background: var(--lt-head) !important; color: var(--lt-text) !important; }
+/* VPN client profiles: tabs over the list */
+.vpnClientTitle_td_unclick { background: var(--lt-tab) !important; border: 1px solid var(--lt-line) !important; color: var(--lt-muted) !important; }
+.vpnClientTitle_td_click { background: var(--lt-card) !important; border: 1px solid var(--lt-line) !important; color: var(--lt-link) !important; }
+/* sliders (Wireless > Professional: transmit power) */
+.ui-slider.ui-widget-content { background: var(--lt-line) !important; border: 1px solid var(--lt-input-line) !important; }
+#slider .ui-slider-range { background: var(--lt-accent) !important; }
+.ui-slider .ui-slider-handle.ui-state-default {
+	background: var(--lt-text) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+/* Wireless Log: header labels of each client table */
+.wifiheader { background: var(--lt-head) !important; color: var(--lt-text) !important; }
+/* password strength meter */
+#scorebarBorder { background: var(--lt-line) !important; border: 1px solid var(--lt-input-line) !important; border-radius: 4px; }
+
+/* ---------- list tables built by js/table (DHCP leases, Connections, Port Trigger, System Info ...) ---------- */
+.tableApi_table {
+	background: var(--lt-card) !important;
+	border: 1px solid var(--lt-line) !important;
+	color: var(--lt-text) !important;
+}
+.tableApi_table th, .tableApi_table thead th, .tableApi_table thead td {
+	background: var(--lt-head) !important;
+	border: 1px solid var(--lt-line) !important;
+	color: var(--lt-text) !important;
+}
+.tableApi_table thead td { font-weight: 600; }
+.tableApi_table td { border: 1px solid var(--lt-line) !important; }
+.tableApi_table td span { color: var(--lt-warn); }
+.data_tr { background: var(--lt-card) !important; }
+.data_tr_hover { background: var(--lt-hilite) !important; }
+.createNewRule, .fullScreen { background: var(--lt-card) !important; color: var(--lt-text) !important; }
+.divisionLine { background: var(--lt-line) !important; }
+.pureText, .addRuleText { color: var(--lt-text) !important; }
+.inputText, .inputSelect, .inputTextAndPullArrow {
+	background: var(--lt-input) !important;
+	color: var(--lt-text) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	border-radius: 6px;
+}
+.actionButtonCancel { background: var(--lt-tab-hover) !important; color: var(--lt-text) !important; }
+.actionButtonOK { background: var(--lt-accent) !important; color: #fff !important; }
+.tableApi_table .hint, .tableTitleHint { color: var(--lt-warn) !important; }
+
+/* ---------- drop-down client lists beside the IP / MAC fields ---------- */
+.clientlist_dropdown, .clientlist_dropdown div, .table_clientlist_dropdown, .table_clientlist_item {
+	background: var(--lt-label) !important;
+	color: var(--lt-text) !important;
+}
+.clientlist_dropdown, .table_clientlist_dropdown {
+	border: 1px solid var(--lt-input-line) !important;
+	border-radius: 8px;
+	box-shadow: var(--lt-shadow-big);
+}
+.clientlist_dropdown a { background: transparent !important; color: var(--lt-text) !important; }
+.clientlist_dropdown div:hover, .clientlist_dropdown a:hover, .table_clientlist_item:hover {
+	background: var(--lt-tab-hover) !important;
+	color: var(--lt-text) !important;
+}
+.clientlist_dropdown_expand, .table_clientlist_item_offline, .clientList_offline_expand { color: var(--lt-muted) !important; }
+nav.nav ul { border-top: 2px solid var(--lt-line) !important; }
+nav.nav li { background: var(--lt-label) !important; color: var(--lt-text) !important; }
+nav.nav li:hover { background: var(--lt-tab-hover) !important; }
+nav.nav li a { color: var(--lt-text) !important; border-bottom: 1px solid var(--lt-line) !important; }
+
+/* ---------- client pop-ups (Network Map "View List", client details card) ---------- */
+.clientlist_viewlist, .clientlist_content, .usericons_content {
+	background: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+	border: 1px solid var(--lt-line);
+	border-radius: 12px !important;
+	box-shadow: var(--lt-shadow-big);
+}
+.card_table td { background: var(--lt-card) !important; color: var(--lt-text) !important; }
+.card_table td span, .card_client_name_text, .changeClientIcon { color: var(--lt-text) !important; }
+.client_tag, .client_input_text_disabled, .ipMethodTag {
+	background: var(--lt-label) !important;
+	color: var(--lt-text) !important;
+	border: 1px solid var(--lt-line);
+}
+.client_preview_icon { background-color: var(--lt-label) !important; }
+.client_upload_div { background-color: var(--lt-input) !important; border: 2px dashed var(--lt-input-line) !important; color: var(--lt-muted) !important; }
+.client_upload_div:hover { border-color: var(--lt-link) !important; color: var(--lt-link) !important; }
+.client_icon_list table, .client_icon_list td { border-color: var(--lt-line) !important; }
+.clientlist_circle { background: var(--lt-line) !important; }
+.clientList_line { background: var(--lt-line) !important; }
+.viewclientlist_clientName_edit:hover { background: var(--lt-accent-soft) !important; }
+/* All / By interface switch */
+.block_filter { background: var(--lt-tab) !important; border: 1px solid var(--lt-line) !important; }
+.block_filter:hover { background: var(--lt-tab-hover) !important; }
+.block_filter .block_filter_name, .block_filter .block_filter_name[style] { color: var(--lt-text) !important; }
+.block_filter_pressed { background: var(--lt-accent) !important; border: 1px solid var(--lt-accent) !important; }
+.block_filter_pressed .block_filter_name, .block_filter_pressed .block_filter_name[style] { color: #fff !important; }
+
+/* ---------- confirmation dialogs ---------- */
+.confirm { background: var(--lt-card) !important; border: 1px solid var(--lt-line); box-shadow: var(--lt-shadow-big); }
+.confirm_title { color: var(--lt-text) !important; }
+.confirm_contentA, .confirm_contentB { color: var(--lt-muted) !important; }
+.confirm_contentC { color: var(--lt-warn) !important; }
+.confirm_button { border-top: 1px solid var(--lt-line) !important; color: var(--lt-link) !important; }
+.confirm_button_left { border-right: 1px solid var(--lt-line) !important; }
+.confirm_button:hover, .confirm_button:focus { background: var(--lt-accent-soft) !important; }
+.confirm_button_gen_long_left, .confirm_button_gen_long_right { background: var(--lt-accent) !important; color: #fff !important; }
+.confirm_button_gen_long_left:hover, .confirm_button_gen_long_right:hover { background: var(--lt-accent-dark) !important; }
+
+/* ---------- Traffic Monitor: interface tabs and tables ---------- */
+#tabs li { background: transparent !important; }
+#tabs a {
+	background: var(--lt-tab) !important;
+	color: var(--lt-muted) !important;
+	border-radius: 8px 8px 0 0;
+}
+#tabs a:hover, #tabs li:hover > a { background: var(--lt-tab-hover) !important; color: var(--lt-text) !important; }
+#tabs a.active { background: var(--lt-accent) !important; color: #fff !important; }
+.tomato-grid { background: var(--lt-line) !important; }
+.tomato-grid .header td { background: var(--lt-head) !important; color: var(--lt-text) !important; }
+.tomato-grid .odd:hover, .tomato-grid .even:hover { background: var(--lt-accent-soft) !important; }
+.tomato-grid a { color: var(--lt-link) !important; }
+.bwmg, .bwmg th, .bwmg td { border: 1px solid var(--lt-line) !important; }
+.bwmg th, .rtitle { background: var(--lt-head) !important; color: var(--lt-text) !important; }
+.bwmg td { background: var(--lt-card) !important; color: var(--lt-text) !important; }
+
+/* ---------- graphs: deep slate, soft grid, muted labels; ASUS's bright data colours ---------- */
+#svgContainer {
+	background: var(--lt-graph) !important;
+	border: 1px solid var(--lt-line);
+	border-radius: 6px;
+}
+#svgContainer svg line[stroke="rgb(255,255,255)"] { stroke: var(--lt-grid); }
+#svgContainer svg text { fill: var(--lt-muted); }
+#ping_avg_graph { stroke: var(--lt-warn) !important; stroke-width: 1.5 !important; }
+#ping_graph { stroke: #3ddc84 !important; stroke-width: 1.5 !important; }
+
+/* ---------- Traffic Monitor legend (the graph itself is a separate SVG, styled by 37) ---------- */
+.DescTable { border: 1px solid var(--lt-line) !important; }
+.DescTable th, .DescTable td {
+	background: var(--lt-card) !important;
+	border: 1px solid var(--lt-line) !important;
+	color: var(--lt-text) !important;
+}
+.DescTable td[style*="#FF9000" i] { color: #FF9000 !important; }
+.DescTable td[style*="#3CF" i] { color: #33CCFF !important; }
+
+/* ---------- Network Map ---------- */
+.NM_table {
+	background: var(--lt-card) !important;
+	border-radius: 12px;
+	box-shadow: var(--lt-shadow);
+}
+#_NM_table { opacity: 1 !important; }
+.NM_table td[bgcolor="#444f53" i] {
+	background: var(--lt-label) !important;
+	border: 1px solid var(--lt-line);
+	box-shadow: none !important;
+	color: var(--lt-text) !important;
+}
+.NM_table td[bgcolor="#444f53" i] span, #NM_connect_title { color: var(--lt-muted) !important; }
+.NM_table td[bgcolor="#444f53" i] strong, .NM_table td[bgcolor="#444f53" i] strong span,
+.NM_table td[bgcolor="#444f53" i] strong a, .index_status {
+	color: var(--lt-text) !important;
+	text-shadow: none !important;
+}
+.NM_table td[bgcolor="#444f53" i] a:link, .NM_table td[bgcolor="#444f53" i] a:visited { color: var(--lt-link) !important; }
+.NM_radius_left { border-right: 0 !important; }
+.NM_radius_right { border-left: 0 !important; }
+.clients { color: var(--lt-text) !important; }
+.clients span { color: var(--lt-link) !important; }
+.usb_text { color: var(--lt-muted) !important; text-shadow: none !important; }
+.usb_text.plugin { color: var(--lt-text) !important; }
+.quotabar { background: var(--lt-accent) !important; border-radius: 4px; }
+/* the selected-disk ring is a GIF with the old panel colour baked in */
+[id^="ring_USBdisk_"] { background-image: none !important; }
+#diskquota { background: var(--lt-line); border-radius: 4px; }
+
+/* status panel beside the map, and the pages it loads */
+.statusTitle {
+	background: var(--lt-head) !important;
+	color: var(--lt-text) !important;
+	box-shadow: none !important;
+	border: 1px solid var(--lt-line);
+	border-bottom: 0;
+	font-family: var(--lt-font) !important;
+}
+.statusTitle #helpname { text-shadow: none !important; color: var(--lt-text) !important; }
+.statusTitle, .statusTitle * { font-weight: 600 !important; }
+.NM_radius_bottom_container {
+	background: var(--lt-card) !important;
+	border: 1px solid var(--lt-line);
+	box-shadow: var(--lt-shadow) !important;
+}
+.statusbody { background: var(--lt-card) !important; color: var(--lt-text) !important; }
+.table1px, .table1px tr, .table1px td, .table1px th {
+	background: var(--lt-card) !important;
+	border-color: var(--lt-card) !important;
+	color: var(--lt-text) !important;
+}
+.table1px .title { color: var(--lt-text) !important; font-weight: 600; }
+.table1px td[style*="border-bottom:5px #2A3539" i] { border-bottom: 1px solid var(--lt-line) !important; }
+#bottom_border { border-bottom: 1px solid var(--lt-line) !important; }
+.statusbody div[style*="background-color:black" i] {
+	background: var(--lt-graph) !important;
+	border: 1px solid var(--lt-line);
+	border-radius: 6px;
+}
+.statusbody svg line[stroke="rgb(255,255,255)"] { stroke: var(--lt-grid); }
+.statusbody svg line[stroke="rgb(40,255,40)"], .statusbody svg line[stroke="rgb(0,0,121)"] { stroke: var(--lt-grid); stroke-opacity: 0.8; }
+.statusbody svg text { fill: var(--lt-muted); }
+#cpu1_graph { stroke: #38bdf8 !important; }
+#cpu2_graph { stroke: var(--lt-warn) !important; }
+#cpu1_bar { background-color: #38bdf8 !important; }
+#cpu2_bar { background-color: var(--lt-warn) !important; }
+.loading_bar > div { background-color: var(--lt-line) !important; }
+.table1px tbody td div#wl_nmode_x_hint { color: var(--lt-warn) !important; }
+
+/* ---------- sign-in, signed-out and "already signed in elsewhere" pages ---------- */
+body.wrapper { background: var(--lt-bg) !important; }
+.wrapper .main_field_gap {
+	background: var(--lt-card);
+	border: 1px solid var(--lt-line);
+	border-radius: 16px;
+	box-shadow: var(--lt-shadow-big);
+	padding: 40px 48px 44px 28px;
+}
+.wrapper .title_name { color: var(--lt-text) !important; font-weight: 600; }
+.wrapper .prod_madelName { color: var(--lt-muted) !important; }
+.wrapper .p1 { color: var(--lt-muted) !important; }
+.wrapper .form_input {
+	background: var(--lt-input) !important;
+	border: 1px solid var(--lt-input-line) !important;
+	color: var(--lt-text) !important;
+	border-radius: 10px !important;
+}
+.wrapper .form_input::placeholder { color: #75869b; }
+.wrapper .form_input:focus { outline: 3px solid var(--lt-accent-soft); border-color: var(--lt-link) !important; }
+.wrapper .button { background: var(--lt-accent) !important; border-radius: 10px !important; font-weight: 600; }
+.wrapper .button:hover { background: var(--lt-accent-dark) !important; }
+.wrapper .nologin {
+	background: var(--lt-label) !important;
+	border: 1px solid var(--lt-line) !important;
+	color: var(--lt-text) !important;
+}
+.wrapper .nologin a, .wrapper .nologin a[style] { color: var(--lt-link) !important; }
+.wrapper .error_hint { color: #ff7b72 !important; }
+.wrapper .error_hint1, .wrapper .error_hint1 * { color: var(--lt-text) !important; }
+.wrapper .warming_desc { color: var(--lt-warn) !important; }
+/* "another admin is signed in" page (Nologin.asp writes its own body) */
+body > .Desc {
+	display: inline-block;
+	margin-top: 100px !important;
+	padding: 28px 48px;
+	background: var(--lt-card);
+	border: 1px solid var(--lt-line);
+	border-radius: 16px;
+	box-shadow: var(--lt-shadow-big);
+	text-shadow: none !important;
+	color: var(--lt-text) !important;
+	font-size: 22px !important;
+	font-weight: 600 !important;
+	line-height: 1.7 !important;
+}
+
+/* ---------- overlays ---------- */
+.popup_bg, .popup_bar_bg { background: rgba(0, 0, 0, 0.62) !important; }
+.loadingBlock, .loadingBarBlock, .dr_sweet_advise {
+	background: var(--lt-card) !important;
+	border: 1px solid var(--lt-line);
+	border-radius: 12px !important;
+}

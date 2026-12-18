@@ -1,0 +1,5 @@
+# Keep Unix line endings: the shell scripts break with CRLF on the Linux build host
+* text=auto eol=lf
+*.trx binary
+*.xz binary
+*.bundle binary
