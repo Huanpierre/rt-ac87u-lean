@@ -79,7 +79,7 @@ SHA-256 is:
 
 ## Installing
 
-The emulator tested two upgrade paths, plus a fresh install:
+Two upgrade paths, plus a fresh install, were tested in an emulator:
 
 * from Asuswrt-Merlin 384.13_10, with the features this build removes switched on;
 * from the previous lean build.
@@ -128,48 +128,6 @@ menus. Add-on pages in the web interface also get the dark theme.
   2. Keep holding Reset until the power LED blinks slowly, then release it.
   3. Give a wired PC on LAN 2 or LAN 3 the address 192.168.1.10, mask 255.255.255.0.
   4. Upload a firmware `.trx` with ASUS's Firmware Restoration utility.
-
-## How it was tested
-
-There is no Wi-Fi or switch hardware in an emulator, so most testing was done by booting the
-firmware's own root filesystem in QEMU. The emulated router had 2 CPUs and 256 MB of RAM, like
-the router. Around it were a simulated ISP, a LAN PC, a PC on an isolated port, JFFS flash and a
-USB stick.
-
-The tests ran on a fresh install, over Asuswrt-Merlin 384.13_10, and over the previous lean
-build. Results for lean6 (passed / failed):
-
-| Test phase | lean6 fresh | over 384.13_10 | over lean5 |
-|---|---|---|---|
-| Main: LAN, DHCP, DNS (UDP and TCP), internet, web interface, SSH, add-on hooks, cron, WAN side closed, tuning, USB drivers, Network Map clients, ASUS app discovery and sign-in | 63 / 0 | 63 / 0 | 63 / 0 |
-| Security: the published attacks, run the way the exploits do | 40 / 0 | 40 / 0 | 40 / 0 |
-| USB stick, Entware, reboot | all pass | all pass | all pass |
-| Upgrade: settings and scripts carried over, removed features inert | | 15 / 0 | 15 / 0 |
-| LAN → Port Isolation, switched on and off through its page | 46 / 0 | 46 / 0 | 46 / 0 |
-| The image uploaded on the router's own Firmware Upgrade page, and a one-byte-damaged copy refused | | 6 / 0 | 6 / 0 |
-
-Asuswrt-Merlin 384.13_10 itself fails 21 of the 40 security checks. Most are published attacks
-that work on it; the rest find a service running that lean removes or restricts.
-
-Checks on the image itself:
-
-* the router's own upload checks, re-implemented (15 / 15);
-* every program's libraries present and every imported function defined, apart from three
-  faults already in ASUS's original image (see "Known limitations");
-* removed features gone;
-* the hardening flags present.
-
-Every web page (65 of them) was also loaded signed in, in a headless browser, recording script
-errors, failed loads and whether the side menu was drawn. That browser check isn't part of the
-published scripts.
-
-The emulator doesn't cover Wi-Fi (both radios, including the Quantenna 5 GHz module), the switch
-chip or Broadcom's hardware acceleration. Those are ASUS's closed drivers, unchanged from
-Asuswrt-Merlin. lean6 runs on a real RT-AC87U (since December 2026), where they work. That
-router runs in router mode, with a DHCP WAN, Entware and Diversion on a USB stick, and Port
-Isolation on.
-
-[build-scripts/README.md](build-scripts/README.md) describes the emulator and the scripted tests.
 
 ## Known limitations
 
